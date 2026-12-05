@@ -5,25 +5,30 @@
 
 import { SITE } from './site';
 
-// Color palette (Morandi theme)
+// Color palette (Archival Paper & Mineral Ink — Morandi × Living Systems Atlas)
 export const COLORS = {
-  morandiBg: '#EAE5DF',
-  morandiText: '#4A4A4A',
-  morandiAccent1: '#9CAFB7', // Muted Blue-Grey
-  morandiAccent2: '#D6C6B9', // Warm Beige
-  morandiAccent3: '#8C8681', // Taupe
-  morandiAccent4: '#B5A89F', // Muted Brown
-  siteNeutralHover: '#6F6A66',
-  trackIntellipharma: '#7F9BA7',
-  trackEconomics: '#9A8F72',
-  trackGaia: '#7F8F6F',
+  morandiBg: '#EEEAE3',
+  morandiPaper: '#F7F4EE',
+  morandiText: '#2F3431',
+  morandiAccent1: '#7F9BA7', // Muted Slate-Blue
+  morandiAccent2: '#CFC2B6', // Warm Stone
+  morandiAccent3: '#6C6963', // Archival Taupe
+  morandiAccent4: '#A5988D', // Muted Umber
+  siteNeutralHover: '#4A4D49',
+  atlasInk: '#222624',
+  atlasSignal: '#B84232',
+  atlasOcean: '#142238',
+  atlasForest: '#243C31',
+  trackIntellipharma: '#466877',
+  trackEconomics: '#716140',
+  trackGaia: '#496144',
 } as const;
 
 // Font families
 export const FONTS = {
-  serif: "'Playfair Display', serif",
-  mono: "'JetBrains Mono', monospace",
-  sans: "'Inter', sans-serif",
+  serif: "'Playfair Display', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif",
+  mono: "'JetBrains Mono', ui-monospace, monospace",
+  sans: "'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif",
 } as const;
 
 // Metadata

@@ -149,32 +149,39 @@ const channels = [
 
   <ul class="article-distribution__channels">
     {
-      channels.map((channel) => (
-        <li>
-          {channel.url ? (
-            <a
-              href={channel.url}
-              target={channel.platform === 'site' ? undefined : '_blank'}
-              rel={channel.platform === 'site' ? undefined : 'noopener noreferrer'}
-            >
-              <span>{platformLabels[channel.platform]}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          ) : (
-            <div>
-              <span>{platformLabels[channel.platform]}</span>
-              <span>
-                {channel.account
-                  ? `${copy.account}: ${channel.account}`
-                  : channel.status === 'published'
-                    ? copy.published
-                    : copy.planned}
-              </span>
-            </div>
-          )}
-          <p>{channel.statusLine}</p>
-        </li>
-      ))
+      channels.map((channel) => {
+        const channelTitle =
+          channel.platform === 'site' && channel.languages.length === 1
+            ? `${platformLabels[channel.platform]} · ${copy.language[channel.languages[0]]}`
+            : platformLabels[channel.platform];
+
+        return (
+          <li>
+            {channel.url ? (
+              <a
+                href={channel.url}
+                target={channel.platform === 'site' ? undefined : '_blank'}
+                rel={channel.platform === 'site' ? undefined : 'noopener noreferrer'}
+              >
+                <span>{channelTitle}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <div>
+                <span>{channelTitle}</span>
+                <span>
+                  {channel.account
+                    ? `${copy.account}: ${channel.account}`
+                    : channel.status === 'published'
+                      ? copy.published
+                      : copy.planned}
+                </span>
+              </div>
+            )}
+            <p>{channel.statusLine}</p>
+          </li>
+        );
+      })
     }
   </ul>
 
@@ -183,41 +190,43 @@ const channels = [
 
 <style>
   .article-distribution {
-    margin-top: 4.5rem;
-    border-block: 1px solid color-mix(in srgb, var(--color-morandi-accent-2), transparent 18%);
+    margin-top: 4rem;
+    border-block: 1px solid var(--atlas-line);
     padding: 2rem 0;
   }
 
   .article-distribution__eyebrow {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.7rem;
     color: var(--color-track-intellipharma);
     font-family: var(--font-mono);
     font-size: 0.68rem;
+    font-weight: 500;
     letter-spacing: 0.16em;
   }
 
   .article-distribution__intro h2 {
     margin: 0;
-    color: var(--color-morandi-text);
+    color: var(--color-atlas-ink);
     font-family: var(--font-serif);
-    font-size: clamp(1.65rem, 4vw, 2.15rem);
+    font-size: clamp(1.6rem, 4vw, 2.05rem);
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.24;
   }
 
   .article-distribution__intro p,
   .article-distribution__boundary {
-    color: color-mix(in srgb, var(--color-morandi-text), transparent 32%);
+    color: color-mix(in srgb, var(--color-atlas-ink) 74%, transparent);
     font-size: 0.9rem;
     line-height: 1.75;
   }
 
   .article-distribution__intro p {
-    margin: 0.75rem 0 0;
+    margin: 0.7rem 0 0;
   }
 
   .article-distribution__channels {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
     gap: 0.75rem;
     margin: 1.5rem 0 0;
     padding: 0;
@@ -226,9 +235,15 @@ const channels = [
 
   .article-distribution__channels li {
     margin: 0;
-    border: 1px solid color-mix(in srgb, var(--color-morandi-accent-2), transparent 24%);
-    background: color-mix(in srgb, var(--color-morandi-bg), white 26%);
-    padding: 0.9rem 1rem;
+    border: 1px solid var(--atlas-line);
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--color-morandi-paper) 78%, transparent);
+    padding: 0.95rem 1.05rem;
+    transition: border-color 180ms ease;
+  }
+
+  .article-distribution__channels li:hover {
+    border-color: var(--atlas-line-strong);
   }
 
   .article-distribution__channels a,
@@ -236,9 +251,9 @@ const channels = [
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    color: var(--color-morandi-text);
-    font-weight: 700;
+    gap: 0.75rem;
+    color: var(--color-atlas-ink);
+    font-weight: 600;
     text-decoration: none;
   }
 
@@ -247,15 +262,15 @@ const channels = [
   }
 
   .article-distribution__channels li > div span:last-child {
-    color: color-mix(in srgb, var(--color-morandi-text), transparent 42%);
+    color: color-mix(in srgb, var(--color-atlas-ink) 64%, transparent);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 400;
   }
 
   .article-distribution__channels li p {
-    margin: 0.35rem 0 0;
-    color: color-mix(in srgb, var(--color-morandi-text), transparent 48%);
+    margin: 0.4rem 0 0;
+    color: color-mix(in srgb, var(--color-atlas-ink) 60%, transparent);
     font-family: var(--font-mono);
     font-size: 0.66rem;
     letter-spacing: 0.04em;
@@ -265,11 +280,5 @@ const channels = [
     margin: 1.5rem 0 0;
     border-left: 2px solid var(--color-track-intellipharma);
     padding-left: 1rem;
-  }
-
-  @media (min-width: 640px) {
-    .article-distribution__channels {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
 </style>

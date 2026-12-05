@@ -77,18 +77,18 @@ const breadcrumbSchema = getPageBreadcrumbs(copy.title, lang);
 <Layout title={`${copy.title} | ${t('home.name')}`} lang={lang} description={copy.description}>
   <StructuredData data={breadcrumbSchema} type="BreadcrumbList" />
 
-  <main class="relative min-h-screen overflow-hidden px-5 py-24 md:px-10 md:py-28 lg:px-14">
-    <AtlasField class="absolute inset-0 h-full w-full opacity-60" variant="forest" />
+  <main class="relative min-h-screen overflow-hidden px-5 py-14 md:px-10 md:py-20 lg:px-14">
+    <AtlasField class="absolute inset-0 h-full w-full opacity-50" variant="forest" />
     <div class="relative z-10 mx-auto max-w-[1500px]">
       <header
-        class="grid gap-10 border-b border-[color:var(--atlas-line)] pb-16 lg:grid-cols-12 lg:items-end"
+        class="grid gap-10 border-b border-[color:var(--atlas-line)] pb-14 lg:grid-cols-12 lg:items-end"
       >
         <div class="lg:col-span-6">
           <p class="atlas-kicker text-track-gaia mb-6">P03 / {copy.eyebrow}</p>
-          <h1 class="text-atlas-ink font-serif text-6xl leading-[0.9] md:text-8xl lg:text-9xl">
+          <h1 class="text-atlas-ink font-serif text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
             {copy.title}
           </h1>
-          <p class="text-atlas-ink/65 mt-8 max-w-xl text-lg leading-relaxed">
+          <p class="text-atlas-ink/78 mt-7 max-w-xl text-base leading-relaxed md:text-lg">
             {
               lang === 'zh'
                 ? '把生命从被动适应环境的存在，转变为能够设计环境的行星级基础设施。'

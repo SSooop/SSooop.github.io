@@ -56,6 +56,44 @@ const defaultAlternateLanguages = {
 };
 const alternateLanguages = alternateLanguagesOverride || defaultAlternateLanguages;
 const targetPath = alternateLanguages[targetLang] || `/${targetLang}/`;
+const subpageNavItems = [
+  {
+    href: `/${lang}/projects`,
+    label: t('nav.projects'),
+    match: `/${lang}/projects`,
+    accent: 'var(--color-atlas-ink)',
+  },
+  {
+    href: `/${lang}/blog`,
+    label: t('nav.blog'),
+    match: `/${lang}/blog`,
+    accent: 'var(--color-track-intellipharma)',
+  },
+  {
+    href: `/${lang}/economics-after-ai`,
+    label: t('nav.economics'),
+    match: `/${lang}/economics-after-ai`,
+    accent: 'var(--color-track-economics)',
+  },
+  {
+    href: `/${lang}/gaia-project`,
+    label: t('nav.gaia'),
+    match: `/${lang}/gaia-project`,
+    accent: 'var(--color-track-gaia)',
+  },
+  {
+    href: `/${lang}/about`,
+    label: t('nav.about'),
+    match: `/${lang}/about`,
+    accent: 'var(--color-atlas-ink)',
+  },
+  {
+    href: `/${lang}/social`,
+    label: t('nav.social'),
+    match: `/${lang}/social`,
+    accent: 'var(--color-atlas-signal)',
+  },
+];
 const pageSchema =
   type === 'article' || isSiteRoot || !emitWebPageSchema
     ? undefined
@@ -95,7 +133,7 @@ const pageSchema =
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
 
@@ -104,32 +142,84 @@ const pageSchema =
     {pageSchema && <StructuredData data={pageSchema} />}
   </head>
   <body
-    class="selection:bg-site-neutral-hover flex min-h-screen flex-col overflow-x-hidden selection:text-white"
+    class="selection:bg-atlas-ink selection:text-morandi-paper flex min-h-screen flex-col overflow-x-hidden"
   >
     <!-- Global Controls - Navigation -->
     {
-      (!isSiteRoot || lang === 'en') && (
-        <nav
-          class="fixed top-5 right-5 z-50 flex items-center border border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-bg)_86%,transparent)] font-mono text-[10px] tracking-[0.14em] uppercase shadow-[0_12px_36px_rgb(35_38_36/0.08)] backdrop-blur-md md:top-7 md:right-7"
-          aria-label={lang === 'zh' ? '语言与导航' : 'Language and navigation'}
-        >
-          {!isHome && (
+      isHome ? (
+        (!isSiteRoot || lang === 'en') && (
+          <nav
+            class="fixed top-5 right-5 z-50 flex items-center rounded-sm border border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_92%,transparent)] font-mono text-[10px] font-medium tracking-[0.16em] uppercase shadow-[0_10px_28px_rgb(20_34_56/0.12)] backdrop-blur-md md:top-7 md:right-7"
+            aria-label={lang === 'zh' ? '语言切换' : 'Language switcher'}
+          >
+            <a
+              href={targetPath}
+              class="text-atlas-ink hover:bg-atlas-signal hover:text-morandi-paper px-3.5 py-2 transition-colors"
+              aria-label={`Switch to ${lang === 'en' ? 'Chinese' : 'English'} language`}
+            >
+              {lang === 'en' ? 'CN' : 'EN'}
+            </a>
+          </nav>
+        )
+      ) : (
+        <header class="sticky top-0 z-50 border-b border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-bg)_90%,transparent)] backdrop-blur-md">
+          <div class="mx-auto flex h-14 max-w-[1500px] items-center justify-between gap-4 px-5 md:px-10 lg:px-14">
             <a
               href={`/${lang}/`}
-              class="text-atlas-ink hover:bg-atlas-ink border-r border-[color:var(--atlas-line)] px-3 py-2 transition-colors hover:text-white"
+              class="group flex shrink-0 items-center gap-3"
               aria-label={lang === 'zh' ? '返回首页' : 'Go to home page'}
             >
-              {lang === 'zh' ? '首页' : 'HOME'}
+              <span class="bg-atlas-signal h-1.5 w-1.5 rounded-full transition-transform group-hover:scale-150" />
+              <span class="text-atlas-ink font-serif text-lg tracking-[-0.02em]">Alex Su</span>
+              <span class="text-atlas-ink/45 hidden font-mono text-[10px] tracking-[0.14em] uppercase sm:inline">
+                / {lang === 'zh' ? '生命系统图谱' : 'Atlas'}
+              </span>
             </a>
-          )}
-          <a
-            href={targetPath}
-            class="text-atlas-ink hover:bg-atlas-signal px-3 py-2 transition-colors hover:text-white"
-            aria-label={`Switch to ${lang === 'en' ? 'Chinese' : 'English'} language`}
-          >
-            {lang === 'en' ? 'CN' : 'EN'}
-          </a>
-        </nav>
+
+            <nav
+              class="flex items-center gap-1 md:gap-4"
+              aria-label={lang === 'zh' ? '全站导航与语言切换' : 'Site navigation and language'}
+            >
+              <div class="hidden items-center gap-4 md:flex">
+                {subpageNavItems.map((item) => {
+                  const isActive =
+                    currentPath === item.match || currentPath.startsWith(`${item.match}/`);
+                  return (
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      style={`--nav-accent:${item.accent}`}
+                      class:list={[
+                        'relative py-1 font-mono text-[11px] tracking-[0.08em] transition-colors',
+                        isActive
+                          ? 'font-medium text-[color:var(--nav-accent)] after:absolute after:inset-x-0 after:-bottom-[1.06rem] after:h-[2px] after:bg-[color:var(--nav-accent)]'
+                          : 'text-atlas-ink/65 hover:text-atlas-ink',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
+              </div>
+
+              <div class="flex items-center overflow-hidden rounded-sm border border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_84%,transparent)] font-mono text-[10px] font-medium tracking-[0.14em] uppercase md:ml-2">
+                <a
+                  href={`/${lang}/`}
+                  class="text-atlas-ink hover:bg-atlas-ink hover:text-morandi-paper border-r border-[color:var(--atlas-line)] px-3 py-1.5 transition-colors md:hidden"
+                >
+                  {lang === 'zh' ? '首页' : 'HOME'}
+                </a>
+                <a
+                  href={targetPath}
+                  class="text-atlas-ink hover:bg-atlas-signal hover:text-morandi-paper px-3 py-1.5 transition-colors"
+                  aria-label={`Switch to ${lang === 'en' ? 'Chinese' : 'English'} language`}
+                >
+                  {lang === 'en' ? 'CN' : 'EN'}
+                </a>
+              </div>
+            </nav>
+          </div>
+        </header>
       )
     }
 

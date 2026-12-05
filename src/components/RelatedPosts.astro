@@ -50,44 +50,46 @@ if (relatedPosts.length === 0) {
 
 {
   relatedPosts.length > 0 && (
-    <aside class="border-morandi-accent-2/30 mt-16 border-t pt-8" aria-label="Related posts">
-      <h2 class="text-morandi-text mb-6 font-serif text-2xl">
+    <aside class="mt-16 border-t border-[color:var(--atlas-line)] pt-10" aria-label="Related posts">
+      <h2 class="text-atlas-ink mb-6 font-serif text-2xl md:text-3xl">
         {currentLang === 'en' ? 'Related Posts' : '相关文章'}
       </h2>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
         {relatedPosts.map((post) => {
           const coverImage = post.data.image;
           const coverAlt = post.data.imageAlt || post.data.title;
+          const coverPosition = post.data.imagePosition ?? 'center';
 
           return (
             <a
               href={`/${currentLang}/blog/${post.id}`}
-              class="group border-morandi-accent-2/20 bg-morandi-bg/20 hover:bg-track-intellipharma-surface block overflow-hidden rounded border transition-all hover:-translate-y-0.5 hover:shadow-md"
+              class="group flex flex-col overflow-hidden rounded-sm border border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_72%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color:var(--atlas-line-strong)] hover:shadow-[0_14px_34px_rgb(24_28_26/0.09)]"
             >
               {coverImage && (
-                <div class="border-morandi-accent-2/20 aspect-[16/9] overflow-hidden border-b">
+                <div class="aspect-[16/9] overflow-hidden border-b border-[color:var(--atlas-line)] bg-[color:var(--color-morandi-recessed)]">
                   <Image
                     src={coverImage}
                     alt={coverAlt}
                     widths={[360, 560, 720]}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, calc(100vw - 2rem)"
+                    sizes="(min-width: 768px) 33vw, calc(100vw - 2rem)"
                     loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                    style={`object-position: ${coverPosition}`}
+                    class="atlas-image-treatment h-full w-full object-cover"
                   />
                 </div>
               )}
-              <div class="p-6">
-                <time class="text-morandi-accent-3 mb-2 block font-mono text-xs">
+              <div class="flex flex-1 flex-col p-5">
+                <time class="atlas-kicker mb-2 block">
                   {post.data.date.toLocaleDateString(currentLang === 'zh' ? 'zh-CN' : 'en-US', {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
                   })}
                 </time>
-                <h3 class="text-morandi-text group-hover:text-track-intellipharma mb-2 line-clamp-2 font-serif text-lg transition-colors">
+                <h3 class="text-atlas-ink group-hover:text-track-intellipharma mb-2 line-clamp-2 font-serif text-lg leading-snug transition-colors">
                   {post.data.title}
                 </h3>
-                <p class="text-morandi-text/70 line-clamp-3 font-sans text-sm">
+                <p class="text-atlas-ink/72 line-clamp-3 font-sans text-xs leading-relaxed">
                   {post.data.description}
                 </p>
               </div>

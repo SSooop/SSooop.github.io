@@ -54,22 +54,22 @@ const zhProfileCopy: Record<string, { desc: string; action: string }> = {
 <Layout title={`${lang === 'zh' ? '社交网络' : 'Social Media'} | ${t('home.name')}`} lang={lang}>
   <StructuredData data={breadcrumbSchema} type="BreadcrumbList" />
 
-  <main class="relative min-h-screen overflow-hidden px-5 py-24 md:px-10 md:py-28 lg:px-14">
-    <AtlasField class="absolute inset-0 h-full w-full opacity-50" variant="ocean" />
+  <main class="relative min-h-screen overflow-hidden px-5 py-14 md:px-10 md:py-20 lg:px-14">
+    <AtlasField class="absolute inset-0 h-full w-full opacity-45" variant="ocean" />
     <div class="relative z-10 mx-auto max-w-[1500px]">
       <!-- Header / Philosophy -->
       <header
-        class="grid gap-8 border-b border-[color:var(--atlas-line)] pb-16 lg:grid-cols-12 lg:items-end"
+        class="grid gap-8 border-b border-[color:var(--atlas-line)] pb-14 lg:grid-cols-12 lg:items-end"
       >
         <div class="lg:col-span-3">
           <p class="atlas-kicker">{socialCopy.eyebrow}</p>
           <p class="atlas-credit mt-5">{socialCopy.field}</p>
         </div>
         <div class="lg:col-span-9">
-          <h1 class="text-atlas-ink font-serif text-7xl leading-[0.86] md:text-9xl">
+          <h1 class="text-atlas-ink font-serif text-7xl leading-[0.94] md:text-8xl lg:text-9xl">
             {socialCopy.title}
           </h1>
-          <p class="text-atlas-ink/70 mt-8 max-w-3xl text-lg leading-relaxed md:text-xl">
+          <p class="text-atlas-ink/78 mt-7 max-w-3xl text-lg leading-relaxed md:text-xl">
             {philosophy[lang]}
           </p>
         </div>
@@ -135,14 +135,14 @@ const zhProfileCopy: Record<string, { desc: string; action: string }> = {
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group relative block min-h-80 overflow-hidden border-b border-[color:var(--atlas-line)] p-7 transition-colors hover:bg-white/25 md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+                class="group relative block min-h-72 overflow-hidden border-b border-[color:var(--atlas-line)] p-7 transition-colors hover:bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_74%,transparent)] md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
                 aria-label={`Visit ${profile.name}`}
               >
                 {cardContent}
               </a>
             ) : (
               <div
-                class="group relative block min-h-80 overflow-hidden border-b border-[color:var(--atlas-line)] p-7 md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
+                class="group relative block min-h-72 overflow-hidden border-b border-[color:var(--atlas-line)] p-7 md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0"
                 aria-label={profile.name}
               >
                 {cardContent}

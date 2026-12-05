@@ -53,29 +53,35 @@ const collectionSchema = generateBlogCollectionSchema(
 >
   <StructuredData data={breadcrumbSchema} type="BreadcrumbList" />
   <StructuredData data={collectionSchema} />
-  <main class="relative min-h-screen overflow-hidden px-5 py-24 md:px-10 md:py-28 lg:px-14">
-    <AtlasField class="absolute inset-0 h-full w-full opacity-55" variant="ocean" />
+  <main class="relative min-h-screen overflow-hidden px-5 py-14 md:px-10 md:py-20 lg:px-14">
+    <AtlasField class="absolute inset-0 h-full w-full opacity-45" variant="ocean" />
     <div class="relative z-10 mx-auto max-w-[1500px]">
       <header
-        class="grid gap-8 border-b border-[color:var(--atlas-line)] pb-16 lg:grid-cols-12 lg:items-end"
+        class="grid gap-8 border-b border-[color:var(--atlas-line)] pb-14 lg:grid-cols-12 lg:items-end"
       >
         <div class="lg:col-span-3">
           <p class="atlas-kicker text-track-intellipharma">{archiveCopy.eyebrow}</p>
           <p class="atlas-credit mt-5 max-w-xs">{archiveCopy.field}</p>
         </div>
         <div class="lg:col-span-9">
-          <h1 class="text-atlas-ink font-serif text-6xl leading-[0.88] md:text-8xl lg:text-9xl">
+          <h1 class="text-atlas-ink font-serif text-6xl leading-[0.94] md:text-8xl lg:text-9xl">
             {lang === 'zh' ? '智药深瞳' : 'IntelliPharma Insights'}
           </h1>
-          <p class="text-track-intellipharma mt-6 font-mono text-xs tracking-[0.16em] uppercase">
+          <p
+            class="text-track-intellipharma mt-6 font-mono text-xs font-medium tracking-[0.14em] uppercase"
+          >
             {t('blog.subtitle')}
           </p>
-          <p class="text-morandi-text/70 mt-6 max-w-4xl font-sans text-sm leading-7 md:text-base">
+          <p class="text-atlas-ink/78 mt-5 max-w-4xl font-sans text-sm leading-7 md:text-base">
             {t('blog.description')}
           </p>
-          <p class="text-atlas-ink/60 mt-5 font-mono text-xs tracking-[0.1em] uppercase">
+          <p class="text-atlas-ink/65 mt-5 font-mono text-xs tracking-[0.1em] uppercase">
             {lang === 'zh' ? '作者：' : 'By '}
-            <a href={`/${lang}/about`} rel="author" class="hover:text-track-intellipharma">
+            <a
+              href={`/${lang}/about`}
+              rel="author"
+              class="hover:text-track-intellipharma underline decoration-[color:var(--atlas-line-strong)] underline-offset-4 transition-colors"
+            >
               {lang === 'zh' ? '苏晨鹏（Alex Su）' : 'Alex Su (苏晨鹏)'}
             </a>
           </p>
@@ -101,11 +107,12 @@ const collectionSchema = generateBlogCollectionSchema(
           sortedPosts.map((post, index) => {
             const coverImage = post.data.image;
             const coverAlt = post.data.imageAlt || post.data.title;
+            const coverPosition = post.data.imagePosition ?? 'center';
 
             return (
               <article
                 class:list={[
-                  'group hover:bg-track-intellipharma-surface relative block flex min-h-[24rem] flex-col justify-between overflow-hidden border-b border-[color:var(--atlas-line)] transition-colors md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0',
+                  'group relative flex min-h-[24rem] flex-col justify-between overflow-hidden border-b border-[color:var(--atlas-line)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_76%,transparent)] md:border-r md:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0',
                   coverImage ? 'p-0' : 'p-6',
                 ]}
               >
@@ -119,16 +126,16 @@ const collectionSchema = generateBlogCollectionSchema(
 
                 {coverImage ? (
                   <>
-                    <div class="relative z-10 h-48 overflow-hidden border-b border-[color:var(--atlas-line)] bg-white/30">
+                    <div class="relative z-10 aspect-[16/9] w-full overflow-hidden border-b border-[color:var(--atlas-line)] bg-[color:var(--color-morandi-recessed)]">
                       <Image
                         src={coverImage}
                         alt={coverAlt}
                         widths={[480, 720, 960]}
                         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, calc(100vw - 2rem)"
-                        loading="lazy"
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        style={`object-position: ${coverPosition}`}
                         class="atlas-image-treatment h-full w-full object-cover"
                       />
-                      <div class="from-morandi-bg/18 absolute inset-0 bg-gradient-to-t to-transparent" />
                     </div>
                     <div class="relative z-20 flex min-h-0 flex-1 flex-col justify-between p-6">
                       <div>
@@ -142,24 +149,29 @@ const collectionSchema = generateBlogCollectionSchema(
                           </time>
                           <span class="atlas-kicker">A.{String(index + 1).padStart(3, '0')}</span>
                         </div>
-                        <h2 class="text-atlas-ink group-hover:text-track-intellipharma line-clamp-3 font-serif text-2xl leading-tight transition-colors">
+                        <h2 class="text-atlas-ink group-hover:text-track-intellipharma line-clamp-3 font-serif text-2xl leading-[1.2] transition-colors">
                           {post.data.title}
                         </h2>
                       </div>
 
-                      <p class="text-morandi-text/70 mt-3 line-clamp-2 font-sans text-sm">
+                      <p class="text-atlas-ink/75 mt-3 line-clamp-2 font-sans text-sm leading-relaxed">
                         {post.data.description}
                       </p>
 
-                      <div class="text-track-intellipharma mt-4 flex items-center gap-2 font-mono text-xs">
+                      <div class="text-track-intellipharma mt-5 flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.08em]">
                         <span>{t('blog.read')}</span>
-                        <span aria-hidden="true">→</span>
+                        <span
+                          class="transition-transform duration-200 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
                       </div>
                     </div>
                   </>
                 ) : (
                   <>
-                    <div class="absolute top-0 right-0 p-4 opacity-20 transition-opacity group-hover:opacity-40">
+                    <div class="absolute top-0 right-0 p-4 opacity-15 transition-opacity group-hover:opacity-35">
                       <span class="text-track-intellipharma font-serif text-6xl">
                         {String(index + 1).padStart(2, '0')}
                       </span>
@@ -178,13 +190,18 @@ const collectionSchema = generateBlogCollectionSchema(
                       </h2>
                     </div>
 
-                    <p class="text-morandi-text/70 relative z-20 mt-4 line-clamp-4 font-sans text-sm">
+                    <p class="text-atlas-ink/75 relative z-20 mt-4 line-clamp-4 font-sans text-sm leading-relaxed">
                       {post.data.description}
                     </p>
 
-                    <div class="text-track-intellipharma relative z-20 mt-4 flex items-center gap-2 font-mono text-xs">
+                    <div class="text-track-intellipharma relative z-20 mt-5 flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.08em]">
                       <span>{t('blog.read')}</span>
-                      <span aria-hidden="true">→</span>
+                      <span
+                        class="transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
                     </div>
                   </>
                 )}

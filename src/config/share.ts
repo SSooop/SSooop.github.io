@@ -53,7 +53,7 @@ export const shareLinks: ShareLink[] = [
   },
   {
     name: 'Medium',
-    icon: 'SiMedium',
+    icon: 'FaMedium',
     method: 'href',
     urlTemplate: 'https://medium.com/p/new-story?url={url}&title={title}',
     color: 'hover:text-black dark:hover:text-white',

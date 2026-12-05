@@ -92,10 +92,10 @@ const {
 
   .article-data-table__viewport {
     overflow-x: auto;
-    border: 1px solid color-mix(in srgb, var(--color-morandi-accent-2), transparent 35%);
-    border-radius: 8px;
-    background: color-mix(in srgb, white, var(--color-morandi-bg) 18%);
-    box-shadow: 0 20px 48px rgb(74 74 74 / 0.11);
+    border: 1px solid var(--atlas-line);
+    border-radius: var(--atlas-radius);
+    background: var(--color-morandi-paper);
+    box-shadow: 0 18px 44px rgb(24 28 26 / 0.09);
   }
 
   table {
@@ -109,13 +109,17 @@ const {
   th,
   td {
     padding: 0.72rem 0.78rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-morandi-accent-2), transparent 62%);
+    border-bottom: 1px solid var(--atlas-line-subtle);
     vertical-align: top;
   }
 
   th {
-    background: color-mix(in srgb, var(--color-morandi-text), transparent 92%);
-    color: color-mix(in srgb, var(--color-morandi-text), black 8%);
+    background: color-mix(
+      in srgb,
+      var(--color-track-intellipharma) 10%,
+      var(--color-morandi-paper)
+    );
+    color: var(--color-atlas-ink);
     font-family: var(--font-mono);
     font-size: 0.68rem;
     font-weight: 700;

@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StructuredData from '../../components/StructuredData.astro';
+import AtlasField from '../../components/AtlasField.astro';
 import type { SupportedLocale } from '../../i18n/ui';
 import { generateProfilePageSchema, getPageBreadcrumbs } from '../../utils/structuredData';
 
@@ -14,7 +15,8 @@ const breadcrumbSchema = getPageBreadcrumbs(aboutLabel, lang);
 
 const copy = {
   en: {
-    eyebrow: 'About',
+    eyebrow: 'PROFILE / 00',
+    fieldNote: 'BEIJING · AI × BIOLOGY · SCIENTIFIC SOFTWARE',
     name: 'Alex Su',
     alternateName: '苏晨鹏',
     publication: 'Author and founder of IntelliPharma Insights / 智药深瞳',
@@ -23,8 +25,11 @@ const copy = {
     intro:
       'I build and write around systems that help experts reason better: AI-native research workflows, scientific software, and product forms for the pharmaceutical industry.',
     note: 'This site is the canonical home for my long-form thinking. Social platforms are used for conversation, distribution, and faster feedback loops.',
+    focusKicker: '01 / RESEARCH AREAS',
     focusTitle: 'Current Focus',
+    principlesKicker: '02 / EDITORIAL ETHOS',
     principlesTitle: 'Operating Principles',
+    contactKicker: '03 / CHANNELS',
     contactTitle: 'Connect',
     contactBody:
       'For collaboration, technical discussion, or writing conversations, the social page keeps the active public channels in one place.',
@@ -41,19 +46,23 @@ const copy = {
     ],
   },
   zh: {
-    eyebrow: '关于',
+    eyebrow: '个人档案 / 00',
+    fieldNote: '北京 · AI × 生物学 · 科学软件',
     name: '苏晨鹏',
     alternateName: 'Alex Su',
     publication: '智药深瞳（IntelliPharma Insights）作者与创办者',
     title: '在软件、认知与药物发现交界处工作的 AI 原生科学家与工程师。',
     intro:
       '我关注能够帮助专家更好推理的系统：AI 原生科研流程、科学软件，以及面向制药行业的新产品形态。',
-    note: '这个网站是我长文思考的 canonical home。社交平台用于讨论、分发与更快的反馈循环。',
+    note: '这个网站是我长文思考的规范主页（canonical home）。社交平台用于讨论、分发与更快的反馈循环。',
+    focusKicker: '01 / 研究方向',
     focusTitle: '当前关注',
+    principlesKicker: '02 / 写作与构建原则',
     principlesTitle: '工作原则',
+    contactKicker: '03 / 公开联络',
     contactTitle: '连接',
     contactBody: '合作、技术讨论或写作交流，可以从社交页面找到当前有效的公开渠道。',
-    contactLink: '打开社交页面',
+    contactLink: '打开公开网络',
     focus: [
       '面向生物学与制药流程的 AI 原生研发系统',
       '降低专家团队协作成本的科学软件',
@@ -62,7 +71,7 @@ const copy = {
     principles: [
       '把写作视作长期基础设施，而不只是信息流更新',
       '围绕判断力、上下文与专家能动性设计工具',
-      '用稳定 canonical URL 连接双语知识',
+      '用稳定的规范链接（canonical URL）连接双语知识',
     ],
   },
 }[lang];
@@ -75,75 +84,117 @@ const profileSchema = generateProfilePageSchema(lang, pageTitle, copy.intro);
   <StructuredData data={breadcrumbSchema} type="BreadcrumbList" />
   <StructuredData data={profileSchema} />
 
-  <main class="container mx-auto min-h-screen max-w-5xl px-4 py-20 md:py-28">
-    <header class="mb-16 max-w-4xl">
-      <p class="text-morandi-accent-3 mb-4 font-mono text-xs tracking-widest uppercase">
-        {copy.eyebrow}
-      </p>
-      <h1 class="text-morandi-text font-serif text-6xl leading-tight md:text-8xl">
-        {copy.name}
-      </h1>
-      <p class="text-morandi-accent-3 mt-3 font-mono text-sm tracking-widest uppercase">
-        {copy.alternateName}
-      </p>
-      <p class="text-morandi-text/70 mt-8 font-mono text-xs tracking-[0.1em] uppercase">
-        {copy.publication}
-      </p>
-      <h2 class="text-morandi-text mt-7 max-w-4xl font-serif text-3xl leading-tight md:text-5xl">
-        {copy.title}
-      </h2>
-      <p class="text-morandi-text/75 mt-8 max-w-3xl font-sans text-lg leading-loose">
-        {copy.intro}
-      </p>
-      <p class="text-morandi-text/60 mt-4 max-w-3xl font-sans text-base leading-loose">
-        {copy.note}
-      </p>
-    </header>
-
-    <section class="grid gap-10 md:grid-cols-[0.9fr_1.1fr]" aria-label={copy.focusTitle}>
-      <div>
-        <h2 class="text-morandi-text mb-5 font-serif text-3xl italic">{copy.focusTitle}</h2>
-        <div class="border-morandi-accent-2/40 border-l pl-5">
-          {
-            copy.focus.map((item) => (
-              <p class="text-morandi-text/75 mb-5 font-sans text-base leading-loose">{item}</p>
-            ))
-          }
+  <main class="relative min-h-screen overflow-hidden px-5 py-14 md:px-10 md:py-20 lg:px-14">
+    <AtlasField class="absolute inset-0 h-full w-full opacity-40" variant="ocean" />
+    <div class="relative z-10 mx-auto max-w-[1500px]">
+      <header
+        class="grid gap-8 border-b border-[color:var(--atlas-line)] pb-14 lg:grid-cols-12 lg:items-end"
+      >
+        <div class="lg:col-span-3">
+          <p class="atlas-kicker text-track-intellipharma">{copy.eyebrow}</p>
+          <p class="atlas-credit mt-4 max-w-xs">{copy.fieldNote}</p>
+          <p class="text-atlas-ink/60 mt-5 font-mono text-xs tracking-[0.14em] uppercase">
+            {copy.alternateName}
+          </p>
         </div>
-      </div>
 
-      <div>
-        <h2 class="text-morandi-text mb-5 font-serif text-3xl italic">
-          {copy.principlesTitle}
-        </h2>
-        <div class="grid gap-3">
-          {
-            copy.principles.map((item, index) => (
-              <article class="border-morandi-accent-2/30 bg-morandi-bg/40 rounded-lg border p-5">
-                <span class="text-morandi-accent-3 mb-3 block font-mono text-xs">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <p class="text-morandi-text/80 font-sans leading-relaxed">{item}</p>
-              </article>
-            ))
-          }
+        <div class="lg:col-span-9">
+          <h1 class="text-atlas-ink font-serif text-6xl leading-[0.98] md:text-8xl">
+            {copy.name}
+          </h1>
+          <p class="text-track-intellipharma mt-5 font-mono text-xs tracking-[0.12em] uppercase">
+            {copy.publication}
+          </p>
+          <h2 class="text-atlas-ink mt-7 max-w-4xl font-serif text-3xl leading-[1.22] md:text-4xl">
+            {copy.title}
+          </h2>
+          <p class="text-atlas-ink/82 mt-6 max-w-3xl text-base leading-loose md:text-lg">
+            {copy.intro}
+          </p>
+          <p class="text-atlas-ink/68 mt-3 max-w-3xl text-sm leading-loose md:text-base">
+            {copy.note}
+          </p>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <section class="border-morandi-accent-2/30 mt-16 border-t pt-10">
-      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-        <div class="max-w-2xl">
-          <h2 class="text-morandi-text mb-3 font-serif text-3xl italic">{copy.contactTitle}</h2>
-          <p class="text-morandi-text/70 font-sans leading-loose">{copy.contactBody}</p>
-        </div>
-        <a
-          href={`/${lang}/social`}
-          class="bg-morandi-text inline-flex items-center justify-center rounded px-5 py-3 font-mono text-xs font-bold text-white transition-opacity hover:opacity-85"
+      <section
+        class="grid border-b border-[color:var(--atlas-line)] lg:grid-cols-12"
+        aria-label={copy.focusTitle}
+      >
+        <div
+          class="border-b border-[color:var(--atlas-line)] py-12 lg:col-span-5 lg:border-r lg:border-b-0 lg:pr-10"
         >
-          {copy.contactLink} →
-        </a>
-      </div>
-    </section>
+          <p class="atlas-kicker text-track-intellipharma mb-3">{copy.focusKicker}</p>
+          <h2
+            class:list={[
+              'text-atlas-ink mb-8 font-serif text-3xl md:text-4xl',
+              lang === 'en' && 'italic',
+            ]}
+          >
+            {copy.focusTitle}
+          </h2>
+          <ul class="space-y-6 border-l border-[color:var(--atlas-line-strong)] pl-6">
+            {
+              copy.focus.map((item, index) => (
+                <li>
+                  <span class="text-track-intellipharma mb-1.5 block font-mono text-[10px] tracking-[0.14em]">
+                    0{index + 1}
+                  </span>
+                  <p class="text-atlas-ink/82 text-base leading-relaxed">{item}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="py-12 lg:col-span-7 lg:pl-10">
+          <p class="atlas-kicker text-track-economics mb-3">{copy.principlesKicker}</p>
+          <h2
+            class:list={[
+              'text-atlas-ink mb-8 font-serif text-3xl md:text-4xl',
+              lang === 'en' && 'italic',
+            ]}
+          >
+            {copy.principlesTitle}
+          </h2>
+          <div class="grid gap-4">
+            {
+              copy.principles.map((item, index) => (
+                <article class="rounded-sm border border-[color:var(--atlas-line)] bg-[color:color-mix(in_srgb,var(--color-morandi-paper)_72%,transparent)] p-6 transition-colors hover:border-[color:var(--atlas-line-strong)]">
+                  <span class="text-track-economics mb-2.5 block font-mono text-[11px] font-medium tracking-[0.14em]">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <p class="text-atlas-ink/85 text-base leading-relaxed">{item}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="pt-12 pb-6">
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="atlas-kicker text-atlas-signal mb-3">{copy.contactKicker}</p>
+            <h2
+              class:list={[
+                'text-atlas-ink mb-3 font-serif text-3xl md:text-4xl',
+                lang === 'en' && 'italic',
+              ]}
+            >
+              {copy.contactTitle}
+            </h2>
+            <p class="text-atlas-ink/75 text-base leading-loose">{copy.contactBody}</p>
+          </div>
+          <a
+            href={`/${lang}/social`}
+            class="bg-atlas-ink text-morandi-paper hover:bg-atlas-signal inline-flex shrink-0 items-center justify-center gap-2 rounded-sm px-6 py-3.5 font-mono text-xs font-medium tracking-[0.12em] uppercase transition-colors"
+          >
+            <span>{copy.contactLink}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </div>
   </main>
 </Layout>

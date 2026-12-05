@@ -6,9 +6,9 @@ interface Props {
 
 const { variant = 'ocean', class: className = '' } = Astro.props;
 const accent = {
-  ocean: 'var(--color-track-intellipharma)',
-  forest: 'var(--color-track-gaia)',
-  circulation: 'var(--color-track-economics)',
+  ocean: 'var(--color-track-intellipharma-soft)',
+  forest: 'var(--color-track-gaia-soft)',
+  circulation: 'var(--color-track-economics-soft)',
 }[variant];
 ---
 
@@ -46,18 +46,18 @@ const accent = {
     stroke: var(--field-accent);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
-    opacity: 0.5;
-    animation: atlasDrift 20s ease-in-out infinite;
+    opacity: 0.34;
+    animation: atlasDrift 24s ease-in-out infinite;
   }
 
   .atlas-field__path--soft {
-    opacity: 0.2;
+    opacity: 0.16;
     animation-delay: -7s;
   }
 
   .atlas-field__path--quiet {
-    stroke: var(--atlas-line-strong);
-    opacity: 0.52;
+    stroke: var(--atlas-line);
+    opacity: 0.44;
     animation-delay: -12s;
   }
 
@@ -66,10 +66,12 @@ const accent = {
     stroke: var(--field-accent);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
+    opacity: 0.72;
   }
 
   .atlas-field__node--signal {
     fill: var(--color-atlas-signal);
     stroke: var(--color-morandi-bg);
+    opacity: 0.65;
   }
 </style>
