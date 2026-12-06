@@ -4,6 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, test } from 'node:test';
+import { extractLocalImageName, markdownToHtml } from './public/preview-markdown.js';
 import { buildPublicationPackage } from './public/publication-package.js';
 import { createWriterServer, seedExampleDraft } from './server.mjs';
 
@@ -282,6 +283,78 @@ test('serves the publication package module with the local security headers', as
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /text\/javascript/);
   assert.match(await response.text(), /buildPublicationPackage/);
+
+  const previewModule = await writerFetch(base, '/preview-markdown.js');
+  assert.equal(previewModule.status, 200);
+  assert.match(previewModule.headers.get('content-type'), /text\/javascript/);
+  assert.match(await previewModule.text(), /markdownToHtml/);
+});
+
+test('renders inline images, block figures, ArticleImage imports, and Markdown tables safely', () => {
+  assert.equal(extractLocalImageName('./images/chart.svg'), 'chart.svg');
+  assert.equal(extractLocalImageName('images/photo%201.png'), 'photo 1.png');
+  assert.equal(extractLocalImageName('../secrets/leak.png'), '');
+  assert.equal(extractLocalImageName('https://example.com/a.png'), '');
+
+  const dataUrls = new Map([
+    ['chart.svg', { status: 'ready', dataUrl: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' }],
+    ['icon.png', { status: 'ready', dataUrl: 'data:image/png;base64,iVBORw0KGgo=' }],
+    ['missing.png', { status: 'missing' }],
+  ]);
+  const resolveImage = (name) => dataUrls.get(name) || { status: 'loading' };
+
+  const source = `---
+title: "预览测试"
+---
+
+import ArticleImage from '../../../../components/blog/ArticleImage.astro';
+import chart from './images/chart.svg';
+
+前文 ![行内图标](./images/icon.png) 与 [外链](https://example.com) 共存，以及缺失图 ![坏图](./images/missing.png)。
+
+![独立图表](./images/chart.svg)
+
+<ArticleImage
+  src={chart}
+  alt="组件图"
+  caption="图注说明"
+  source="SEC"
+/>
+
+![越权路径](../secret.png)
+
+| 列一 | 列二 |
+| :--- | ---: |
+| **加粗** | 数值<br>第二行 |
+`;
+
+  const html = markdownToHtml(source, true, { resolveImage });
+  assert.match(
+    html,
+    /<img class="md-inline-img" src="data:image\/png;base64,iVBORw0KGgo=" alt="行内图标" \/>/
+  );
+  assert.match(
+    html,
+    /<a href="https:\/\/example\.com" target="_blank" rel="noopener noreferrer">外链<\/a>/
+  );
+  assert.match(html, /\[图片未找到：missing\.png\]/);
+  assert.match(
+    html,
+    /<figure class="md-figure"><img src="data:image\/svg\+xml;base64,PHN2Zz48L3N2Zz4=" alt="独立图表" \/><figcaption>独立图表<\/figcaption><\/figure>/
+  );
+  assert.match(
+    html,
+    /<figure class="md-figure"><img src="data:image\/svg\+xml;base64,PHN2Zz48L3N2Zz4=" alt="组件图" \/><figcaption>图注说明<span class="mdx-figure-source">SEC<\/span><\/figcaption><\/figure>/
+  );
+  assert.doesNotMatch(html, /<img[^>]+secret\.png/);
+  assert.match(
+    html,
+    /<div class="md-table-wrap"><table><thead><tr><th>列一<\/th><th style="text-align:right">列二<\/th><\/tr><\/thead>/
+  );
+  assert.match(
+    html,
+    /<td><strong>加粗<\/strong><\/td><td style="text-align:right">数值<br \/>第二行<\/td>/
+  );
 });
 
 test('builds conservative rich and social packages without leaking MDX code', () => {

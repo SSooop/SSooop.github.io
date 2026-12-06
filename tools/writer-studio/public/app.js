@@ -1,3 +1,4 @@
+import { escapeHtml, markdownToHtml } from './preview-markdown.js';
 import { buildPublicationPackage, PUBLICATION_PLATFORMS } from './publication-package.js';
 
 const state = {
@@ -38,6 +39,7 @@ const state = {
   saveConflict: null,
   documentLoadSequence: 0,
   documentLoadsInFlight: 0,
+  previewAssetCache: new Map(),
 };
 
 const sectionLabels = {
@@ -189,184 +191,65 @@ async function api(url, options, allowTokenRefresh = true) {
   return payload;
 }
 
-function escapeHtml(value = '') {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#039;');
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(reader.error || new Error('Failed to read image asset.'));
+    reader.readAsDataURL(blob);
+  });
 }
 
-function inlineMarkdown(value) {
-  return escapeHtml(value)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
-}
-
-function parseComponentAttributes(tagText) {
-  const attributes = {};
-  for (const match of tagText.matchAll(/(\w+)=(?:\{([^}]*)\}|"([^"]*)"|'([^']*)')/g)) {
-    attributes[match[1]] = (match[2] ?? match[3] ?? match[4] ?? '').trim();
+function prunePreviewAssetCache() {
+  while (state.previewAssetCache.size > 60) {
+    const oldestKey = state.previewAssetCache.keys().next().value;
+    if (!oldestKey) break;
+    state.previewAssetCache.delete(oldestKey);
   }
-  return attributes;
 }
 
-function componentPlaceholder(tagText) {
-  const attributes = parseComponentAttributes(tagText);
-  const name = tagText.match(/^<([A-Z][\w.]*)/)?.[1] || 'MDX 组件';
-  const caption = [attributes.alt, attributes.caption].filter(Boolean).join(' · ');
-  const source = attributes.source
-    ? attributes.sourceUrl
-      ? `${attributes.source}：${attributes.sourceUrl}`
-      : attributes.source
-    : '';
-  return `<figure class="mdx-figure"><div class="mdx-figure-box"><span aria-hidden="true">🖼</span><small>${escapeHtml(
-    name
-  )} · 站点渲染时显示</small></div>${
-    caption || source
-      ? `<figcaption>${escapeHtml(caption)}${
-          source ? `<span class="mdx-figure-source">${escapeHtml(source)}</span>` : ''
-        }</figcaption>`
-      : ''
-  }</figure>`;
-}
-
-function markdownToHtml(source, stripFrontmatter = true) {
-  const body = stripFrontmatter ? source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '') : source;
-  const lines = body.split(/\r?\n/);
-  const output = [];
-  const imports = [];
-  let paragraph = [];
-  let list = null;
-  let rawBlock = [];
-  let rawDepth = 0;
-  let componentLines = null;
-  let inFence = false;
-
-  const flushParagraph = () => {
-    if (paragraph.length) output.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`);
-    paragraph = [];
-  };
-  const flushList = () => {
-    if (!list) return;
-    output.push(
-      `<${list.type}>${list.items
-        .map((item) => `<li>${inlineMarkdown(item)}</li>`)
-        .join('')}</${list.type}>`
-    );
-    list = null;
-  };
-  const flushRaw = () => {
-    if (!rawBlock.length) return;
-    output.push(
-      `<div class="mdx-note"><strong>未渲染的 MDX/HTML</strong><pre>${escapeHtml(
-        rawBlock.join('\n')
-      )}</pre></div>`
-    );
-    rawBlock = [];
-    rawDepth = 0;
-  };
-  const flushComponent = () => {
-    if (!componentLines) return;
-    const tagText = componentLines.join('\n');
-    componentLines = null;
-    if (/<\/[A-Z]/.test(tagText)) {
-      rawBlock.push(tagText);
-      flushRaw();
+async function loadPreviewAsset(url, expectedId, expectedScope) {
+  state.previewAssetCache.set(url, { status: 'loading' });
+  prunePreviewAssetCache();
+  try {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) {
+      state.previewAssetCache.set(url, { status: 'missing' });
     } else {
-      output.push(componentPlaceholder(tagText));
+      const dataUrl = await blobToDataUrl(await response.blob());
+      state.previewAssetCache.set(url, { status: 'ready', dataUrl });
     }
-  };
-
-  for (const line of lines) {
-    const trimmed = line.trim();
-    if (/^(```|~~~)/.test(trimmed)) inFence = !inFence;
-    if (inFence) {
-      flushParagraph();
-      flushList();
-      paragraph.push(trimmed);
-      continue;
-    }
-    if (componentLines) {
-      componentLines.push(line);
-      if (/\/>\s*$/.test(trimmed)) flushComponent();
-      continue;
-    }
-    if (/^import\s\S/.test(trimmed)) {
-      imports.push(trimmed);
-      continue;
-    }
-    if (/^<[A-Z][\w.]*[^>]*\/>\s*$/.test(trimmed)) {
-      flushParagraph();
-      flushList();
-      output.push(componentPlaceholder(trimmed));
-      continue;
-    }
-    if (/^<[A-Z][\w.]*/.test(trimmed)) {
-      flushParagraph();
-      flushList();
-      componentLines = [line];
-      if (/\/>\s*$/.test(trimmed)) flushComponent();
-      continue;
-    }
-    if (rawDepth > 0 || /^<\/?[a-z]/.test(trimmed)) {
-      flushParagraph();
-      flushList();
-      rawBlock.push(line);
-      rawDepth += (trimmed.match(/<[A-Za-z][^>]*>/g) || []).length;
-      rawDepth -= (trimmed.match(/<\/[A-Za-z][^>]*>/g) || []).length;
-      if (rawDepth <= 0 && /<\/[A-Za-z][^>]*>/.test(trimmed)) flushRaw();
-      continue;
-    }
-    if (!trimmed) {
-      flushParagraph();
-      flushList();
-      continue;
-    }
-    if (/^---+$/.test(trimmed)) {
-      flushParagraph();
-      flushList();
-      output.push('<hr>');
-      continue;
-    }
-    const heading = trimmed.match(/^(#{1,4})\s+(.+)$/);
-    if (heading) {
-      flushParagraph();
-      flushList();
-      const level = heading[1].length;
-      output.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
-      continue;
-    }
-    const bullet = trimmed.match(/^[-*]\s+(.+)$/);
-    const ordered = trimmed.match(/^\d+\.\s+(.+)$/);
-    if (bullet || ordered) {
-      flushParagraph();
-      const type = bullet ? 'ul' : 'ol';
-      if (list && list.type !== type) flushList();
-      list ||= { type, items: [] };
-      list.items.push((bullet || ordered)[1]);
-      continue;
-    }
-    const quote = trimmed.match(/^>\s*(.+)$/);
-    if (quote) {
-      flushParagraph();
-      flushList();
-      output.push(`<blockquote>${inlineMarkdown(quote[1])}</blockquote>`);
-      continue;
-    }
-    paragraph.push(trimmed);
+  } catch {
+    state.previewAssetCache.set(url, { status: 'missing' });
   }
-  flushParagraph();
-  flushList();
-  flushComponent();
-  flushRaw();
-  const importNote = imports.length
-    ? `<div class="mdx-imports">MDX 导入 × ${imports.length}（站点构建时生效，不显示在正文）</div>`
-    : '';
-  return `${importNote}${output.join('\n')}`;
+  const currentScope = isSiteMode() ? 'site' : 'draft';
+  if (state.activeId === expectedId && currentScope === expectedScope) {
+    updatePreview();
+  }
+}
+
+function resolvePreviewImage(fileName) {
+  if (!state.activeId) return { status: 'missing' };
+  const url = `${assetBase()}/${encodeURIComponent(fileName)}`;
+  const cached = state.previewAssetCache.get(url);
+  if (cached) return cached;
+  loadPreviewAsset(url, state.activeId, isSiteMode() ? 'site' : 'draft');
+  return { status: 'loading' };
+}
+
+function invalidateMissingPreviewAssets(availableNames = null) {
+  if (!state.activeId) return;
+  const prefix = `${assetBase()}/`;
+  let changed = false;
+  for (const [key, entry] of state.previewAssetCache.entries()) {
+    if (!key.startsWith(prefix)) continue;
+    if (entry.status !== 'missing') continue;
+    if (!availableNames || availableNames.has(decodeURIComponent(key.slice(prefix.length)))) {
+      state.previewAssetCache.delete(key);
+      changed = true;
+    }
+  }
+  if (changed) updatePreview();
 }
 
 function frontmatterMetadata(content) {
@@ -417,12 +300,21 @@ function articlePreviewDocument(metadata, article) {
     a{color:#526e77} blockquote{margin:1.6em 0;padding:2px 0 2px 22px;border-left:3px solid #9cafb7;color:#6f6963}
     hr{margin:42px 0;border:0;border-top:1px solid #ded8d1} li{margin:.5em 0}
     .mdx-imports{margin:0 0 26px;padding:9px 13px;border:1px dashed #cfc8c0;border-radius:8px;background:#f4efe9;color:#8b847c;font:12px/1.6 ui-monospace,monospace}
-    .mdx-figure{margin:30px 0}
+    .mdx-figure,.md-figure{margin:30px 0}
+    .md-figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #e2ddd3;border-radius:10px;background:#fff}
+    .md-figure figcaption,.mdx-figure figcaption{margin:10px 2px 0;color:#777069;font:13px/1.65 ui-sans-serif,system-ui}
+    .md-inline-img{display:inline-block;max-width:100%;max-height:280px;height:auto;vertical-align:middle;margin:0 4px;border-radius:6px;border:1px solid #e2ddd3;background:#fff}
+    .md-inline-img-loading,.md-inline-img-missing{display:inline-block;padding:1px 7px;border-radius:5px;background:#f4efe9;border:1px dashed #c7beb4;color:#7c736a;font:12px/1.6 ui-monospace,monospace}
     .mdx-figure-box{display:grid;min-height:170px;place-items:center;gap:6px;border:1px solid #d5cec6;border-radius:10px;background:repeating-linear-gradient(45deg,#f1ece5,#f1ece5 12px,#ede8e1 12px,#ede8e1 24px);color:#8b847c}
     .mdx-figure-box span{font-size:30px}
     .mdx-figure-box small{font:12px ui-monospace,monospace;letter-spacing:.05em}
-    .mdx-figure figcaption{margin:10px 2px 0;color:#777069;font:13px/1.65 ui-sans-serif,system-ui}
     .mdx-figure-source{display:block;margin-top:3px;color:#8b847c;font-size:12px}
+    .md-table-wrap{margin:28px 0;overflow-x:auto;border:1px solid #e2ddd3;border-radius:10px;background:#fff}
+    table{width:100%;border-collapse:collapse;font:14px/1.65 ui-sans-serif,system-ui;color:#3d3a37}
+    thead{background:#f5f1ea}
+    th,td{padding:10px 13px;border-bottom:1px solid #ebe5dc;vertical-align:top;text-align:left}
+    th{font-weight:600;color:#2e2c29;white-space:nowrap}
+    tbody tr:last-child td{border-bottom:0}
     .mdx-note{margin:28px 0;padding:14px;border:1px dashed #b8a492;border-radius:8px;background:#f4efe9;color:#756c64;font:12px/1.7 ui-monospace,monospace}
     .mdx-note pre{overflow:auto;white-space:pre-wrap;margin:8px 0 0}
   </style></head><body><header class="meta"><h1>${escapeHtml(
@@ -441,7 +333,9 @@ function updatePreview() {
       : { title: sectionLabels[state.section], date: '', description: state.activeId };
   elements.preview.srcdoc = articlePreviewDocument(
     metadata,
-    markdownToHtml(state.content, state.section === 'article')
+    markdownToHtml(state.content, state.section === 'article', {
+      resolveImage: resolvePreviewImage,
+    })
   );
 }
 
@@ -783,6 +677,7 @@ function renderAssets() {
   const assets = isSiteMode()
     ? (state.activeSiteArticle?.assets || []).map((name) => ({ name, origin: 'site' }))
     : state.workspace?.assets || [];
+  invalidateMissingPreviewAssets(new Set(assets.map((asset) => asset.name)));
   elements.assetSummary.textContent = `${assets.length} 张 · 上传与插入`;
   if (!assets.length) {
     elements.assetGrid.innerHTML = isSiteMode()
@@ -1407,6 +1302,7 @@ async function uploadAsset(file) {
   } else {
     await refreshWorkspace();
   }
+  invalidateMissingPreviewAssets();
   renderAssets();
   showToast(`已保存图片 ${file.name}`);
 }

@@ -628,7 +628,13 @@ function parseSiteArticleRoute(pathname) {
 
 async function serveStatic(response, publicDir, pathname) {
   const requested = pathname === '/' ? 'index.html' : pathname.slice(1);
-  if (!/^(index\.html|app\.js|publication-package\.js|styles\.css)$/.test(requested)) return false;
+  if (
+    !/^(index\.html|app\.js|preview-markdown\.js|publication-package\.js|styles\.css)$/.test(
+      requested
+    )
+  ) {
+    return false;
+  }
   const file = path.join(publicDir, requested);
   if (!(await exists(file))) return false;
   response.writeHead(200, {
