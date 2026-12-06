@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <rect width="960" height="520" fill="#fbfaf7"/>
+  <rect x="16" y="16" width="928" height="488" rx="8" fill="#ffffff" stroke="#e2ddd3" stroke-width="1"/>
+  <text x="44" y="54" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="700" fill="#18181b">2026 年 SEC 官方附注中的主要表外承诺规模（单位：十亿美元）</text>
+  <text x="44" y="77" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" fill="#57534e">各科目经济性质不同，不可混加；此处严格按各公司最新 10-K/10-Q 单项附注分别列示（不含非上市主体第三方估算）</text>
+
+  <!-- Legend -->
+  <rect x="44" y="96" width="14" height="14" rx="2" fill="#b45309"/>
+  <text x="64" y="108" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#44403c">供应链/产能采购承诺（Purchase Commitments）</text>
+  <rect x="360" y="96" width="14" height="14" rx="2" fill="#1e3a5f"/>
+  <text x="380" y="108" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#44403c">尚未起租的租赁义务（Leases Not Yet Commenced）</text>
+  <rect x="705" y="96" width="14" height="14" rx="2" fill="#94a3b8"/>
+  <text x="725" y="108" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#44403c">对照：表内长期债务</text>
+
+  <!-- Gridlines: x=230 is 0, x=870 is 400B => 1.6px per $1B -->
+  <line x1="230" y1="130" x2="230" y2="430" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="390" y1="130" x2="390" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="550" y1="130" x2="550" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="710" y1="130" x2="710" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+  <line x1="870" y1="130" x2="870" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+
+  <text x="230" y="450" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle">$0B</text>
+  <text x="390" y="450" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle">$100B</text>
+  <text x="550" y="450" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle">$200B</text>
+  <text x="710" y="450" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle">$300B</text>
+  <text x="870" y="450" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748b" text-anchor="middle">$400B</text>
+
+  <!-- Row 1: NVIDIA Purchase Commitments 390B -->
+  <text x="218" y="158" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#18181b" text-anchor="end">NVIDIA</text>
+  <text x="218" y="174" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c" text-anchor="end">Q3 FY27 10-Q (2026-10-25)</text>
+  <rect x="230" y="144" width="624" height="24" rx="3" fill="#b45309"/>
+  <text x="860" y="161" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#78350f">$390.0B</text>
+  <text x="236" y="182" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c">另含：云服务承诺 $29–36B；俄亥俄 PORTS 园区信用支持/残值担保上限 $105B</text>
+
+  <!-- Row 2: Meta Uncommenced Leases 355.7B vs Senior Notes 84B -->
+  <text x="218" y="218" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#18181b" text-anchor="end">Meta Platforms</text>
+  <text x="218" y="234" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c" text-anchor="end">Q3 2026 10-Q (2026-09-30)</text>
+  <rect x="230" y="203" width="569" height="20" rx="3" fill="#1e3a5f"/>
+  <text x="805" y="218" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">$355.7B</text>
+  <rect x="230" y="226" width="134" height="14" rx="2" fill="#94a3b8"/>
+  <text x="370" y="237" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">表内长期票据本金 $84.0B（其中 87.8% 在 2030 年后到期）</text>
+
+  <!-- Row 3: Microsoft Uncommenced Leases 329.1B -->
+  <text x="218" y="280" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#18181b" text-anchor="end">Microsoft</text>
+  <text x="218" y="296" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c" text-anchor="end">FY26 10-K (2026-06-30)</text>
+  <rect x="230" y="266" width="526.6" height="24" rx="3" fill="#1e3a5f"/>
+  <text x="763" y="283" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">$329.1B</text>
+  <text x="236" y="304" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c">主要为数据中心租约，计划 FY27–FY33 起租（后续季报进一步升至约 $364.6B）</text>
+
+  <!-- Row 4: Oracle Uncommenced Leases 260B -->
+  <text x="218" y="340" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#18181b" text-anchor="end">Oracle</text>
+  <text x="218" y="356" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c" text-anchor="end">FY26 10-K (2026-05-31)</text>
+  <rect x="230" y="326" width="416" height="24" rx="3" fill="#1e3a5f"/>
+  <text x="652" y="343" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">$260.0B</text>
+  <text x="236" y="364" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c">计划 FY27–FY29 起租，租期 15–19 年；同期 RPO 达 $638B（次季升至 $664B），FY26 CapEx $55.7B</text>
+
+  <!-- Row 5: Alphabet Uncommenced Leases 130.5B vs Long-term debt 125.1B -->
+  <text x="218" y="398" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13" font-weight="700" fill="#18181b" text-anchor="end">Alphabet</text>
+  <text x="218" y="414" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.5" fill="#78716c" text-anchor="end">Q3 2026 10-Q (2026-09-30)</text>
+  <rect x="230" y="384" width="208.8" height="20" rx="3" fill="#1e3a5f"/>
+  <text x="445" y="399" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">$130.5B</text>
+  <rect x="230" y="407" width="200.2" height="14" rx="2" fill="#94a3b8"/>
+  <text x="436" y="418" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#475569">表内长期债务 $125.1B；前 9 月 OCF $127.1B，CapEx $132.0B</text>
+
+  <text x="44" y="484" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#78716c">来源：各公司向美国 SEC 提交的 2026 年官方 Form 10-K / Form 10-Q 财报附注（Note on Leases, Debt &amp; Commitments and Contingencies）</text>
+</svg>

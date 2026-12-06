@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 580" width="1040" height="580">
+  <defs>
+    <marker id="arr-up-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-left-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-right-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="580" fill="#fbfaf7"/>
+  <rect x="16" y="16" width="1008" height="548" rx="8" fill="#ffffff" stroke="#e2ddd3" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="42" y="50" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="700" fill="#18181b">AI Compute Credit Network (Q3 2026): GPU Collateral, the "Compute Central Bank," and Off-Balance-Sheet Debt</text>
+  <text x="42" y="72" font-family="system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#57534e">NVIDIA anchors credit &amp; guarantees; clouds, SPVs &amp; neoclouds borrow against GPUs &amp; leases; only end-user payments bring external cash</text>
+
+  <!-- LEFT COLUMN 1: Upstream Silicon & Power -->
+  <rect x="38" y="196" width="144" height="222" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="110" y="224" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Upstream Silicon</text>
+  <text x="110" y="241" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">&amp; Power</text>
+  <text x="110" y="266" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Foundries (TSMC)</text>
+  <text x="110" y="286" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">HBM Memory</text>
+  <text x="110" y="306" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Packaging &amp; Optics</text>
+  <text x="110" y="326" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Substations &amp; Grid</text>
+  <line x1="56" y1="344" x2="164" y2="344" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="110" y="364" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#1e3a8a" text-anchor="middle">Order Anchor:</text>
+  <text x="110" y="382" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#334155" text-anchor="middle">NVIDIA locks in</text>
+  <text x="110" y="401" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">$390B Supply</text>
+
+  <!-- LEFT COLUMN 2: NVIDIA as Compute Central Bank -->
+  <rect x="218" y="138" width="218" height="332" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="327" y="165" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="13.8" font-weight="700" fill="#78350f" text-anchor="middle">NVIDIA | "Compute Central Bank"</text>
+  <text x="327" y="184" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#92400e" text-anchor="middle">Q3 FY27 Rev $115.8B · Total Commits ~$518B</text>
+
+  <!-- NVIDIA Box 1: GPU & Guarantees -->
+  <rect x="232" y="200" width="190" height="92" rx="5" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="242" y="219" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">GPUs + Guarantees / Backstops →</text>
+  <text x="242" y="237" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">· Max guarantee exposure $118B</text>
+  <text x="242" y="252" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">  (PORTS $105B, CoreWeave $6.3B)</text>
+  <text x="242" y="268" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">· Cloud &amp; lease commits $102B</text>
+  <text x="242" y="284" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#78716c">(GPUs serve as SPV core collateral)</text>
+
+  <!-- NVIDIA Box 2: Upstream Purchase Commitments -->
+  <rect x="232" y="304" width="190" height="66" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="242" y="323" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a">← Upstream Supply: $390B</text>
+  <text x="242" y="342" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#1e40af">Up $111B QoQ from $279B in Q2</text>
+  <text x="242" y="358" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.3" fill="#1e40af">&gt;$304B due before Jan 2028</text>
+
+  <!-- NVIDIA Box 3: Equity Investments -->
+  <rect x="232" y="382" width="190" height="74" rx="5" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="242" y="401" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#9a3412">Ecosystem Equity Stakes →</text>
+  <text x="242" y="419" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">· Marketable equity $44.2B (Q3)</text>
+  <text x="242" y="435" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">· Stakes in OpenAI, Anthropic,</text>
+  <text x="242" y="450" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#44403c">  CoreWeave ($2B), and key buyers</text>
+
+  <!-- Arrow: NVIDIA to Upstream -->
+  <line x1="218" y1="336" x2="186" y2="336" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arr-left-blue)"/>
+
+  <!-- RIGHT STACK: 4 Tiers -->
+  <!-- Tier 1 (Top): Private Credit / Banks -->
+  <rect x="476" y="102" width="522" height="78" rx="7" fill="#faf5ff" stroke="#a855f7" stroke-width="1.3"/>
+  <rect x="476" y="102" width="6" height="78" rx="2" fill="#9333ea"/>
+  <text x="494" y="125" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#581c87">Private Credit &amp; Banks (PIMCO · BlackRock · Blue Owl · Blackstone)</text>
+  <text x="494" y="145" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#6b21a8">Supply: DDTLs, SPV notes &amp; project capital | Collect: Fixed P&amp;I (~7.9% avg at CoreWeave)</text>
+  <text x="494" y="164" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#7e22ce">Mechanism: Ring-fence GPUs + take-or-pay leases inside SPVs for investment-grade ratings</text>
+
+  <!-- Tier 2 (Middle-Upper): Hyperscalers + Neocloud + SB Energy -->
+  <!-- Box 2A: Five Hyperscalers -->
+  <rect x="476" y="210" width="234" height="118" rx="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+  <text x="488" y="232" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Hyperscalers (Bonds / SPVs / Leases)</text>
+  <text x="488" y="252" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#334155">· Microsoft: ~$364.6B uncommenced</text>
+  <text x="488" y="269" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#334155">· Meta: $355.7B + Hyperion SPV $27.3B</text>
+  <text x="488" y="286" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#334155">· Oracle: $288B leases / $664B RPO</text>
+  <text x="488" y="303" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#334155">· Alphabet: $130.5B; Amazon debt &gt;$180B</text>
+  <text x="488" y="319" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#64748b">(Per 2026 SEC filing footnotes)</text>
+
+  <!-- Box 2B: Neocloud -->
+  <rect x="720" y="210" width="152" height="118" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.2"/>
+  <text x="732" y="232" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9a3412">Neocloud Operators</text>
+  <text x="732" y="252" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#7c2d12">CoreWeave (Q3 2026)</text>
+  <text x="732" y="269" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#7c2d12">· Backlog: $132.5B</text>
+  <text x="732" y="286" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" fill="#7c2d12">· Total debt: $46.9B</text>
+  <text x="732" y="303" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.2" fill="#9a3412">  ($5.3B isolated SPVs)</text>
+  <text x="732" y="319" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.2" fill="#9a3412">· Q3 net interest: $846M</text>
+
+  <!-- Box 2C: SB Energy -->
+  <rect x="882" y="210" width="116" height="118" rx="7" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="892" y="232" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12" font-weight="700" fill="#991b1b">SB Energy et al.</text>
+  <text x="892" y="252" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#7f1d1d">Ohio PORTS</text>
+  <text x="892" y="269" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#7f1d1d">4.25 GW Campus</text>
+  <text x="892" y="286" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" fill="#7f1d1d">20-yr OpenAI lease</text>
+  <text x="892" y="305" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">NVDA guarantee</text>
+  <text x="892" y="320" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">capped at $105B</text>
+
+  <!-- Tier 3: OpenAI / Anthropic -->
+  <rect x="476" y="358" width="522" height="68" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="476" y="358" width="6" height="68" rx="2" fill="#475569"/>
+  <text x="494" y="381" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#0f172a">Anthropic (NASDAQ: ANT, Nov 2026 IPO) &amp; OpenAI (Private) | Demand Origin</text>
+  <text x="494" y="400" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.2" fill="#475569">Anthropic S-1: 9M26 rev $33.2B (~80% usage); compute &amp; DC commits $895–901B (to 2045)</text>
+  <text x="494" y="417" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#64748b">5–20 yr compute "installment plans" anchor midstream debt issuance and SPV collateral</text>
+
+  <!-- Tier 4 (Bottom): End Customers -->
+  <rect x="476" y="454" width="522" height="68" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/>
+  <rect x="476" y="454" width="6" height="68" rx="2" fill="#059669"/>
+  <text x="494" y="479" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#065f46">End Customers (Enterprises &amp; Developers Paying for Tokens, APIs, Apps)</text>
+  <text x="494" y="502" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#047857">The sole source of external cash — determining whether the credit loop closes</text>
+
+  <!-- Horizontal arrows from NVIDIA to Right Tiers -->
+  <line x1="436" y1="258" x2="471" y2="258" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-right-amber)"/>
+  <line x1="436" y1="392" x2="471" y2="392" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-right-amber)"/>
+
+  <!-- Vertical Cash/Commitment Arrows (Bottom -> Top) -->
+  <line x1="737" y1="454" x2="737" y2="430" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-up-red)"/>
+  <line x1="737" y1="358" x2="737" y2="332" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-up-red)"/>
+  <line x1="737" y1="210" x2="737" y2="184" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-up-red)"/>
+
+  <!-- Footer -->
+  <text x="42" y="548" font-family="system-ui, -apple-system, Arial, sans-serif" font-size="10" fill="#78716c">Sources: NVIDIA Q3 FY27 8-K (Oct 25, 2026; 10-Q delayed via 12b-25); CoreWeave Q3 2026 10-Q; Anthropic S-1; Meta/MSFT/GOOGL/ORCL/AMZN 2026 SEC filings</text>
+</svg>

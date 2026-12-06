@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540">
+  <rect width="1000" height="540" fill="#fbfaf7"/>
+  <rect x="16" y="16" width="968" height="508" rx="8" fill="#ffffff" stroke="#e2ddd3" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="42" y="52" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="18.5" font-weight="700" fill="#18181b">算力“城投”的现金流失血与关键信用断点（2026 年 SEC 官方财报）</text>
+  <text x="42" y="74" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12" fill="#57534e">左：强财政大厂的现金流也被 CapEx 吃干，而 Oracle 与 CoreWeave 深度失血；右：两大关键信用断点的负债重担与偿息压力</text>
+
+  <!-- LEFT PANEL: Cash Flow vs CapEx (OCF, CapEx, FCF) -->
+  <rect x="38" y="96" width="468" height="388" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="58" y="124" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#0f172a">一、造血 vs. 烧钱：经营现金流与资本开支对照（十亿美元）</text>
+
+  <!-- Legend Left -->
+  <rect x="58" y="138" width="12" height="12" rx="2" fill="#0f766e"/>
+  <text x="76" y="148" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155">经营现金流 (OCF)</text>
+  <rect x="192" y="138" width="12" height="12" rx="2" fill="#d97706"/>
+  <text x="210" y="148" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155">资本开支 (CapEx)</text>
+  <rect x="328" y="138" width="12" height="12" rx="2" fill="#b91c1c"/>
+  <text x="346" y="148" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155">自由现金流缺口 (FCF)</text>
+
+  <!-- Scale: x=156 is 0, max 140B => 280px (2.0px per $1B) -->
+  <line x1="156" y1="162" x2="156" y2="442" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="256" y1="162" x2="256" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <line x1="356" y1="162" x2="356" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <line x1="456" y1="162" x2="456" y2="442" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+  <text x="156" y="458" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">$0B</text>
+  <text x="256" y="458" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">$50B</text>
+  <text x="356" y="458" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">$100B</text>
+  <text x="456" y="458" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">$150B</text>
+
+  <!-- Company 1: Alphabet 9M 2026 -->
+  <text x="148" y="186" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Alphabet</text>
+  <text x="148" y="202" font-family="system-ui, sans-serif" font-size="10" fill="#64748b" text-anchor="end">9M 2026 (10-Q)</text>
+  <rect x="156" y="172" width="254.3" height="14" rx="2" fill="#0f766e"/>
+  <text x="415" y="183" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$127.1B</text>
+  <rect x="156" y="189" width="263.9" height="14" rx="2" fill="#d97706"/>
+  <text x="425" y="200" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#b45309">$132.0B</text>
+  <text x="162" y="218" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" font-weight="600" fill="#b91c1c">9M FCF: -$4.8B（Q3 单季 -$9.1B，强省亦现现金流倒挂）</text>
+
+  <!-- Company 2: Meta 9M 2026 -->
+  <text x="148" y="256" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Meta</text>
+  <text x="148" y="272" font-family="system-ui, sans-serif" font-size="10" fill="#64748b" text-anchor="end">9M 2026 (10-Q)</text>
+  <rect x="156" y="242" width="193.7" height="14" rx="2" fill="#0f766e"/>
+  <text x="355" y="253" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$96.9B</text>
+  <rect x="156" y="259" width="171.6" height="14" rx="2" fill="#d97706"/>
+  <text x="333" y="270" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#b45309">$85.8B</text>
+  <text x="162" y="288" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" font-weight="600" fill="#92400e">9M FCF: +$11.1B，但 Q3 单季已转负（-$2.1B）</text>
+
+  <!-- Divider for Breakpoints -->
+  <line x1="56" y1="302" x2="488" y2="302" stroke="#fca5a5" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Company 3: Oracle FY26 (Breakpoint 1) -->
+  <text x="148" y="330" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="end">Oracle ★断点</text>
+  <text x="148" y="346" font-family="system-ui, sans-serif" font-size="10" fill="#991b1b" text-anchor="end">FY26 (10-K)</text>
+  <rect x="156" y="316" width="64.0" height="14" rx="2" fill="#0f766e"/>
+  <text x="226" y="327" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$32.0B</text>
+  <rect x="156" y="333" width="111.3" height="14" rx="2" fill="#d97706"/>
+  <text x="273" y="344" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#b45309">$55.7B</text>
+  <text x="162" y="362" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" font-weight="700" fill="#b91c1c">FY26 FCF: -$23.7B；Q1 FY27 再亏 -$5.4B（近半 OCF 靠客户预付）</text>
+
+  <!-- Company 4: CoreWeave 9M 2026 (Breakpoint 2) -->
+  <text x="148" y="400" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="12.5" font-weight="700" fill="#991b1b" text-anchor="end">CoreWeave ★断点</text>
+  <text x="148" y="416" font-family="system-ui, sans-serif" font-size="10" fill="#991b1b" text-anchor="end">9M 2026 (10-Q)</text>
+  <rect x="156" y="386" width="11.2" height="14" rx="2" fill="#0f766e"/>
+  <text x="173" y="397" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$5.6B</text>
+  <rect x="156" y="403" width="47.1" height="14" rx="2" fill="#d97706"/>
+  <text x="209" y="414" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#b45309">$23.6B（全年指引 $37–39B）</text>
+  <text x="162" y="432" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" font-weight="700" fill="#b91c1c">9M FCF: -$18.0B（Q3 单季 -$7.5B，造血不及资本开支 1/4）</text>
+
+  <!-- RIGHT PANEL: Deep X-Ray of the Two Credit Breakpoints -->
+  <rect x="522" y="96" width="440" height="388" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="542" y="124" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="14" font-weight="700" fill="#7f1d1d">二、两大关键信用断点的资产负债表与偿息解剖</text>
+
+  <!-- Oracle X-Ray Card -->
+  <rect x="542" y="142" width="400" height="148" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="558" y="166" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">断点 A｜Oracle：激进加杠杆的“追赶型平台”</text>
+  <text x="558" y="184" font-family="system-ui, sans-serif" font-size="10.5" fill="#78716c">截至 2026-08-31 (Q1 FY27 10-Q) &amp; 2026-05-31 (FY26 10-K)</text>
+
+  <!-- Bars for Oracle: max 260B -> 240px (0.92px/B) -->
+  <text x="646" y="210" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155" text-anchor="end">表内总借款</text>
+  <rect x="654" y="198" width="115" height="15" rx="2" fill="#b91c1c"/>
+  <text x="775" y="210" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991b1b">$125.3B（11月再融 $10B）</text>
+
+  <text x="646" y="234" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155" text-anchor="end">未起租租赁</text>
+  <rect x="654" y="222" width="238" height="15" rx="2" fill="#1e3a5f"/>
+  <text x="898" y="234" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e3a5f">$288B</text>
+
+  <text x="646" y="258" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155" text-anchor="end">现金等价物</text>
+  <rect x="654" y="246" width="33.5" height="15" rx="2" fill="#0f766e"/>
+  <text x="694" y="258" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$36.4B（含受限现金 $38.9B）</text>
+
+  <text x="558" y="280" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" fill="#7f1d1d">核心风险：FY27–FY29 密集起租 $288B，全靠 $664B RPO 按期兑现</text>
+
+  <!-- CoreWeave X-Ray Card -->
+  <rect x="542" y="304" width="400" height="164" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="558" y="328" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="13.5" font-weight="700" fill="#991b1b">断点 B｜CoreWeave：利息压垮营业利润的“区县城投”</text>
+  <text x="558" y="346" font-family="system-ui, sans-serif" font-size="10.5" fill="#78716c">截至 2026-09-30 (Q3 2026 Form 10-Q)</text>
+
+  <!-- Bars for CoreWeave: max 66B -> 200px (~3px/B) -->
+  <text x="646" y="372" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155" text-anchor="end">总债+租赁</text>
+  <rect x="654" y="360" width="141" height="15" rx="2" fill="#b91c1c"/>
+  <rect x="795" y="360" width="57" height="15" rx="2" fill="#ea580c"/>
+  <text x="858" y="372" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#991b1b">~$66B</text>
+
+  <text x="646" y="395" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#334155" text-anchor="end">可用流动性</text>
+  <rect x="654" y="383" width="29.5" height="15" rx="2" fill="#0f766e"/>
+  <text x="690" y="395" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f766e">$9.84B（债务 $46.9B 均息 ~7.9%）</text>
+
+  <!-- Killer Interest vs Operating Income callout -->
+  <rect x="558" y="408" width="368" height="48" rx="4" fill="#fff1f2" stroke="#fda4af"/>
+  <text x="570" y="427" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11.5" font-weight="700" fill="#9f1239">Q3 剪刀差：GAAP 营业利润 $2.07 亿 vs. 单季净利息 $8.46 亿</text>
+  <text x="570" y="446" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="11" fill="#881337">利息吞噬 4 倍营业利润，拖累单季净亏 -$7.09 亿，高度依赖滚动再融资</text>
+
+  <!-- Footer -->
+  <text x="42" y="508" font-family="system-ui, -apple-system, 'PingFang SC', sans-serif" font-size="10.8" fill="#78716c">来源：Alphabet / Meta / CoreWeave Q3 2026 Form 10-Q（截至 2026-09-30）、Oracle FY26 Form 10-K 及 Q1 FY27 Form 10-Q（截至 2026-08-31）</text>
+</svg>
